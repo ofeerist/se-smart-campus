@@ -12,6 +12,20 @@ function chooseRoom(id: string) {
   fireEvent.change(screen.getByRole('combobox'), { target: { value: id } });
 }
 describe('Room checker integration', () => {
+  it('explains how to correct a 121-minute request and accepts the corrected duration', () => {
+    render(<AvailabilityChecker />);
+    chooseRoom('D404');
+    checkTime('12:00', '14:01');
+    const result = screen.getByRole('status');
+    expect(result).toHaveTextContent('Unavailable - Campus Room D404');
+    expect(result).toHaveTextContent('Requested duration is 121 minutes.');
+    expect(result).toHaveTextContent('The maximum allowed duration is 120 minutes.');
+    expect(result).toHaveTextContent('Please shorten your request to 120 minutes or less.');
+
+    checkTime('12:00', '14:00');
+    expect(result).toHaveTextContent('Available - Campus Room D404');
+    expect(result).not.toHaveTextContent('Please shorten');
+  });
   it('F5 switches from available to conflicting to blocked using each room data', () => {
     render(<AvailabilityChecker />); checkTime();
     expect(screen.getByRole('status')).toHaveTextContent('Available - Campus Room A101');

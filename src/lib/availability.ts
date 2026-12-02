@@ -106,7 +106,7 @@ export function checkAvailability(input: CheckInput): CheckResult {
   if (duration > MAX_DURATION_MINUTES) {
     return {
       kind: "unavailable", reasonCode: "TOO_LONG",
-      reason: "Invalid duration.",
+      reason: `Requested duration is ${duration} minutes. The maximum allowed duration is ${MAX_DURATION_MINUTES} minutes. Please shorten your request to ${MAX_DURATION_MINUTES} minutes or less.`,
     };
   }
 
