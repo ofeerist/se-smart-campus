@@ -24,11 +24,11 @@ npm run build
 
 ## Collaboration exercise baseline
 
-This baseline deliberately contains a feedback defect for requests longer than 120 minutes on `/`: it displays `Invalid duration.` without explaining the maximum or how to correct the request. Booking decisions and fictional booking data have not been changed. The original local project is preserved separately.
+The baseline commit `8507254` deliberately contains a feedback defect for requests longer than 120 minutes on `/`: it displays `Invalid duration.` without explaining the maximum or how to correct the request. This branch fixes issue #1 by showing the requested duration, the 120-minute maximum, and guidance to shorten the request. Booking decisions and fictional booking data have not been changed.
 
 Reproduce: select D404, start 12:00, end 14:01, then check availability. Expected feedback should state the requested 121 minutes, the 120-minute maximum, and how to shorten the request. The request must remain unavailable.
 
-Existing tests cover rejecting 121 minutes; a focused regression assertion for the improved feedback is part of the next issue. Create issues before implementing the fix, work on a feature branch, and request independent human review through a pull request.
+The regression test checks the feedback for a 121-minute request in the UI, then corrects it to 120 minutes and verifies availability. Existing tests also cover duration boundaries, overlap, blocked rooms, adjacent intervals, and booking preservation. Request independent human review through a pull request before merging.
 
 ## Mock explanation service
 
